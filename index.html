@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIG Existencia y Proveedores - Gestión Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <h2>SIG Existencia y Proveedores</h2>
+            <ul>
+                <li><a href="#" onclick="mostrarSeccion('sec-inventario')" id="link-inv" class="active">📦 Inventario</a></li>
+                <li><a href="#" onclick="mostrarSeccion('sec-proveedores')" id="link-prov">🚚 Proveedores</a></li>
+                <li><a href="#" onclick="mostrarSeccion('sec-alertas')" id="link-alert">⚠️ Alertas</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            
+            <section id="sec-inventario" class="seccion-app">
+                <header>
+                    <h1>Inventario Actual</h1>
+                    <p>Valor Total Del Inventario: <strong id="valorTotal">$0</strong></p>
+                </header>
+                <div class="card">
+                    <h3>➕ Registro de Producto</h3>
+                    <div class="form-group">
+                        <input type="text" id="nombreProd" placeholder="Nombre">
+                        <input type="number" id="cantidadProd" placeholder="Stock">
+                        <input type="number" id="precioProd" placeholder="Precio $">
+                        <button onclick="agregarProducto()" class="btn-main">Guardar</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <table id="tablaInventario">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Stock</th>
+                                <th>Precio Unit.</th>
+                                <th>Valor Total</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="sec-proveedores" class="seccion-app" style="display:none;">
+                <header><h1>Directorio de Proveedores</h1></header>
+                <div class="card">
+                    <h3 id="tituloProv">➕ Nuevo Proveedor</h3>
+                    <input type="hidden" id="idEditando" value="-1">
+                    <div class="form-group">
+                        <input type="text" id="provNombre" placeholder="Nombre (Obligatorio)">
+                        <input type="text" id="provTel" placeholder="Teléfono">
+                        <input type="text" id="provCorreo" placeholder="Correo">
+                        <input type="text" id="provDir" placeholder="Dirección">
+                        <button onclick="guardarProveedor()" id="btnGuardarProv" class="btn-main">Guardar Proveedor</button>
+                        <button onclick="cancelarEdicion()" id="btnCancelarProv" class="btn-main" style="display:none; background:#95a5a6;">Cancelar</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <table id="tablaProveedores">
+                        <thead>
+                            <tr>
+                                <th>Proveedor</th>
+                                <th>Contacto</th>
+                                <th>Dirección</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="sec-alertas" class="seccion-app" style="display:none;">
+                <header><h1>Monitor de Alertas</h1></header>
+                <div id="listaAlertas"></div>
+                <div class="card chart-box">
+                    <canvas id="inventarioChart"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

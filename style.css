@@ -1,0 +1,34 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body { background: #f4f7f9; }
+.container { display: flex; min-height: 100vh; }
+
+/* Sidebar */
+.sidebar { width: 250px; background: #2c3e50; color: white; padding: 25px; }
+.sidebar h2 { color: #1abc9c; margin-bottom: 30px; text-align: center; }
+.sidebar ul { list-style: none; }
+.sidebar a { color: #ecf0f1; text-decoration: none; display: block; padding: 12px; border-radius: 8px; margin-bottom: 8px; }
+.sidebar a.active { background: #34495e; color: #1abc9c; border-left: 4px solid #1abc9c; }
+
+/* Main */
+.main-content { flex: 1; padding: 35px; }
+.card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 20px; }
+
+.form-group { display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap; }
+input { padding: 10px; border: 1px solid #ccc; border-radius: 6px; flex: 1; min-width: 150px; }
+.btn-main { background: #1abc9c; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #f1f1f1; }
+th { color: #7f8c8d; background: #fafafa; }
+
+.btn-action { border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; color: white; margin-right: 3px; }
+.buy { background: #27ae60; }
+.sell { background: #e67e22; }
+.delete { background: #e74c3c; }
+
+.chart-box { height: 300px; }
+.alerta-roja { background: #fff5f5; border-left: 5px solid #e74c3c; padding: 15px; margin-bottom: 10px; color: #c0392b; }
+
+/* ... (mantiene los estilos anteriores) ... */
+.edit { background: #3498db; }
+.btn-action { margin-bottom: 2px; }
